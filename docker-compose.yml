@@ -1,6 +1,6 @@
 services:
   reminder-bot:
-    image: ${APP_IMAGE:-ghcr.io/mahardikawsp/reminder-bot:latest}
+    image: ${APP_IMAGE:-ghcr.io/mahardikawsp/ava_reminder:latest}
     build:
       context: .
       dockerfile: Dockerfile
