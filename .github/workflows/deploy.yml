@@ -102,6 +102,10 @@ jobs:
             echo "=== Pull image terbaru ==="
             APP_IMAGE="$APP_IMAGE" docker compose pull reminder-bot
 
+            echo "=== Pastikan file user-config.json berupa file (bukan direktori) ==="
+            if [ -d user-config.json ]; then rm -rf user-config.json; fi
+            [ -f user-config.json ] || echo '{}' > user-config.json
+
             echo "=== Restart reminder-bot ==="
             APP_IMAGE="$APP_IMAGE" docker compose up -d --remove-orphans reminder-bot
 
