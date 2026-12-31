@@ -29,6 +29,8 @@ const executablePath = defaultChromePaths.find((p) => fs.existsSync(p));
 const client = new Client({
 	authStrategy: new LocalAuth(),
 	authTimeoutMs: 120000,
+	userAgent:
+		"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
 	puppeteer: {
 		headless: true,
 		timeout: 120000,
@@ -40,6 +42,7 @@ const client = new Client({
 			"--disable-dev-shm-usage",
 			"--disable-gpu",
 			"--disable-extensions",
+			"--disable-blink-features=AutomationControlled",
 		],
 	},
 });
