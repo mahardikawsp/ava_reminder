@@ -6,6 +6,16 @@ const { handleCommand } = require("./handlers/commands");
 const { startInternalApi } = require("./internal-api");
 
 const fs = require("fs");
+const path = require("path");
+
+// Remove stale Chromium singleton locks left behind when a container is recreated
+const sessionDir = path.join(__dirname, ".wwebjs_auth", "session");
+for (const lockFile of ["SingletonLock", "SingletonSocket", "SingletonCookie"]) {
+	try {
+		fs.rmSync(path.join(sessionDir, lockFile), { force: true });
+	} catch (_) {}
+}
+
 const defaultChromePaths = [
 	process.env.PUPPETEER_EXECUTABLE_PATH,
 	"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
