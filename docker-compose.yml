@@ -7,18 +7,16 @@ services:
     container_name: reminder-bot
     restart: unless-stopped
     init: true
-    shm_size: "512m"
     environment:
       NODE_ENV: production
       TZ: Asia/Jakarta
       WA_BOT_HOST: "0.0.0.0"
       WA_BOT_PORT: ${WA_BOT_PORT:-8788}
       WA_BOT_API_KEY: ${WA_BOT_API_KEY:?Set WA_BOT_API_KEY in .env}
-      PUPPETEER_EXECUTABLE_PATH: /usr/bin/chromium
+      NODE_OPTIONS: "--max-old-space-size=128"
     volumes:
-      # Persist WhatsApp login session so you don't need to re-scan QR after restart
-      - wwebjs_auth:/app/.wwebjs_auth
-      - wwebjs_cache:/app/.wwebjs_cache
+      # Persist Baileys WhatsApp auth session so you don't re-scan QR after restart
+      - baileys_auth:/app/.baileys_auth
       - ./user-config.json:/app/user-config.json
     # Do NOT expose 8788 publicly to the internet; accessible internally via Docker network
     networks:
@@ -28,10 +26,10 @@ services:
       interval: 30s
       timeout: 5s
       retries: 3
-      start_period: 60s
-    mem_limit: 900m
-    memswap_limit: 1280m
-    mem_reservation: 350m
+      start_period: 30s
+    mem_limit: 160m
+    memswap_limit: 256m
+    mem_reservation: 64m
     logging:
       driver: "json-file"
       options:
@@ -39,12 +37,10 @@ services:
         max-file: "3"
 
 volumes:
-  wwebjs_auth:
-  wwebjs_cache:
+  baileys_auth:
 
 networks:
   # Connect to the existing external Docker network shared with alma-care-api
-  # (e.g. "proxy" or "alma-care-api_alma_net"). Set WA_BOT_NETWORK in .env if different.
   shared_net:
     name: ${WA_BOT_NETWORK:-proxy}
     external: true
