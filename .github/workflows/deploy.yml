@@ -3,7 +3,7 @@ name: Deploy to VPS (Docker + GHCR)
 on:
   push:
     branches:
-      - main # Ganti ke staging jika ingin auto-deploy dari branch staging
+      - api-reminder # Ganti ke staging jika ingin auto-deploy dari branch staging
   workflow_dispatch: # Bisa dijalankan manual dari tab Actions
 
 env:
@@ -44,6 +44,8 @@ jobs:
           context: .
           file: ./Dockerfile
           push: true
+          provenance: false
+          sbom: false
           tags: |
             ${{ steps.meta.outputs.app_image }}
             ${{ steps.meta.outputs.app_sha }}
