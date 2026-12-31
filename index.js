@@ -28,13 +28,18 @@ const executablePath = defaultChromePaths.find((p) => fs.existsSync(p));
 
 const client = new Client({
 	authStrategy: new LocalAuth(),
+	authTimeoutMs: 120000,
 	puppeteer: {
 		headless: true,
+		timeout: 120000,
+		protocolTimeout: 120000,
 		...(executablePath ? { executablePath } : {}),
 		args: [
 			"--no-sandbox",
 			"--disable-setuid-sandbox",
 			"--disable-dev-shm-usage",
+			"--disable-gpu",
+			"--disable-extensions",
 		],
 	},
 });
